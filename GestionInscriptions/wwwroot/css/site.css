@@ -1,0 +1,91 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+.footer {
+  position: static;
+  width: 100%;
+  white-space: nowrap;
+  line-height: 60px;
+}
+
+.card {
+  transition: transform 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+body {
+  background: #f4f7fb;
+  color: #1f2937;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  max-width: 1000px;
+}
+
+.form-label {
+  font-weight: 600;
+  color: #344054;
+}
+
+.form-control {
+  border-radius: .5rem;
+  padding: .75rem .9rem;
+}
+
+.card {
+  border-radius: .75rem;
+}
+
+.card .card-header {
+  background: linear-gradient(90deg,#2563eb,#06b6d4);
+  color: #fff;
+  border-top-left-radius: .75rem;
+  border-top-right-radius: .75rem;
+}
+
+.btn-primary {
+  background: linear-gradient(90deg,#2563eb,#06b6d4);
+  border: none;
+  box-shadow: 0 6px 18px rgba(37,99,235,0.12);
+}
+
+.btn-primary:hover {
+  filter: brightness(0.96);
+}
+
+.btn-secondary {
+  background: #6b7280;
+  border: none;
+  color: #fff;
+}
+
+.form-actions {
+  display: flex;
+  gap: .75rem;
+  align-items: center;
+}

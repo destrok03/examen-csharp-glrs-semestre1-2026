@@ -1,0 +1,42 @@
+@{
+    ViewData["Title"] = "Gestion des Inscriptions";
+}
+
+<div class="container mt-5">
+    <div class="text-center mb-5">
+        <h1 class="display-4">Gestion des Inscriptions Scolaires</h1>
+        <p class="lead">Système de gestion des inscriptions des étudiants</p>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body text-center">
+                    <div class="mb-3">
+                        <i class="bi bi-person-plus-fill text-primary" style="font-size: 3rem;"></i>
+                    </div>
+                    <h5 class="card-title">Enregistrer une inscription</h5>
+                    <p class="card-text">Inscrire un étudiant dans une classe pour une année scolaire</p>
+                    <a href="@Url.Action("Create", "Inscription")" class="btn btn-primary">
+                        Nouvelle inscription
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body text-center">
+                    <div class="mb-3">
+                        <i class="bi bi-list-ul text-success" style="font-size: 3rem;"></i>
+                    </div>
+                    <h5 class="card-title">Lister les inscriptions</h5>
+                    <p class="card-text">Afficher les étudiants inscrits dans une classe</p>
+                    <a href="@Url.Action("ListeParClasse", "Inscription")" class="btn btn-success">
+                        Voir les inscriptions
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

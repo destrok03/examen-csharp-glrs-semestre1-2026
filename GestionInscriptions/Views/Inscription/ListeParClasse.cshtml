@@ -1,0 +1,98 @@
+@{
+    ViewData["Title"] = "Liste des inscriptions par classe";
+}
+
+<div class="container mt-4">
+    <h2>@ViewData["Title"]</h2>
+    <hr />
+
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <form method="post" asp-action="ListeParClasse">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Classe</label>
+                        <select name="codeClasse" class="form-select" asp-items="ViewBag.Classes" required>
+                            <option value="">-- Sélectionner une classe --</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Année Scolaire</label>
+                        <select name="codeAnneeScolaire" class="form-select" asp-items="ViewBag.AnneesScolaires" required>
+                            <option value="">-- Sélectionner une année --</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Afficher les inscriptions</button>
+                <a asp-action="Index" class="btn btn-secondary">Retour</a>
+            </form>
+        </div>
+    </div>
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-warning">
+            @ViewBag.Error
+        </div>
+    }
+
+    @if (ViewBag.Inscriptions != null)
+    {
+        var inscriptions = ViewBag.Inscriptions as List<GestionInscriptions.Models.Inscription>;
+        
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">
+                    Inscriptions - @ViewBag.ClasseSelectionnee?.Libelle 
+                    (@ViewBag.AnneeSelectionnee?.Libelle)
+                </h5>
+            </div>
+            <div class="card-body">
+                @if (inscriptions != null && inscriptions.Count > 0)
+                {
+                    <p class="text-muted">Nombre total d'inscriptions : <strong>@inscriptions.Count</strong></p>
+                    
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>Matricule</th>
+                                    <th>Nom</th>
+                                    <th>Prénom</th>
+                                    <th>Date d'inscription</th>
+                                    <th>Montant (FCFA)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var inscription in inscriptions)
+                                {
+                                    <tr>
+                                        <td>@inscription.MatriculeEtudiant</td>
+                                        <td>@inscription.Etudiant?.Nom</td>
+                                        <td>@inscription.Etudiant?.Prenom</td>
+                                        <td>@inscription.DateInscription.ToString("dd/MM/yyyy")</td>
+                                        <td>@inscription.Montant.ToString("N0")</td>
+                                    </tr>
+                                }
+                            </tbody>
+                            <tfoot>
+                                <tr class="table-info">
+                                    <td colspan="4" class="text-end"><strong>Total des montants :</strong></td>
+                                    <td><strong>@inscriptions.Sum(i => i.Montant).ToString("N0") FCFA</strong></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <div class="alert alert-info">
+                        Aucune inscription trouvée pour cette classe et cette année scolaire.
+                    </div>
+                }
+            </div>
+        </div>
+    }
+</div>
